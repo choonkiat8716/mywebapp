@@ -82,18 +82,25 @@
     <div class="container">
         <div class="card glass-effect">
             <%
-                // Get current date and time
-                Date now = new Date();
+                // SET TIMEZONE TO MALAYSIA (UTC+8)
+                TimeZone malaysiaTimeZone = TimeZone.getTimeZone("Asia/Kuala_Lumpur");
+                Calendar cal = Calendar.getInstance(malaysiaTimeZone);
+                Date now = cal.getTime();
+                
+                // Format date and time for Malaysia
                 SimpleDateFormat timeFormat = new SimpleDateFormat("hh:mm:ss a");
                 SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE, MMMM dd, yyyy");
                 SimpleDateFormat weekFormat = new SimpleDateFormat("EEEE");
+                
+                timeFormat.setTimeZone(malaysiaTimeZone);
+                dateFormat.setTimeZone(malaysiaTimeZone);
+                weekFormat.setTimeZone(malaysiaTimeZone);
                 
                 String currentTime = timeFormat.format(now);
                 String currentDate = dateFormat.format(now);
                 String currentWeekday = weekFormat.format(now);
                 
-                // Determine greeting based on hour
-                Calendar cal = Calendar.getInstance();
+                // Determine greeting based on Malaysia hour
                 int hour = cal.get(Calendar.HOUR_OF_DAY);
                 String greeting = "";
                 String emoji = "";
@@ -166,7 +173,7 @@
             <div class="profile-section">
                 <div class="greeting-emoji"><%= emoji %></div>
                 <h1 class="name"><%= greeting %>, Wong Choon Kiat!</h1>
-                <p class="title"><%= currentDate %> • <%= currentTime %></p>
+                <p class="title"><%= currentDate %> • <%= currentTime %> (MYT)</p>
             </div>
             
             <!-- Info Grid -->
